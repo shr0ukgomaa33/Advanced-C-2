@@ -27,6 +27,40 @@
             return result;
         }
 
+        static void PrintReport(List<Product> products, Action<Product> action)
+        {
+            foreach (Product product in products)
+            {
+                action(product);
+            }
+        }
+
+        static List<string> TransformProducts(List<Product> products, Func<Product, string> transform)
+        {
+            List<string> result = new List<string>();
+
+            foreach (Product product in products)
+            {
+                result.Add(transform(product));
+            }
+
+            return result;
+        }
+
+        static List<Product> FilterProducts(List<Product> products, Predicate<Product> condition)
+        {
+            List<Product> result = new List<Product>();
+
+            foreach (Product product in products)
+            {
+                if (condition(product))
+                {
+                    result.Add(product);
+                }
+            }
+
+            return result;
+        }
 
 
 
@@ -92,7 +126,68 @@
             #endregion
 
 
+            #region T02 
 
+            Console.WriteLine("\nShort Report:");
+
+            PrintReport(catalog, p => Console.WriteLine($"{p.Name} - ${p.Price}"));
+
+
+            Console.WriteLine("\nDetailed Report:");
+
+            PrintReport(catalog, p =>
+                Console.WriteLine($"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock: {p.Stock}")
+            );
+
+
+
+            Console.WriteLine("\nSummary List:");
+
+            var summary = TransformProducts(
+                catalog,
+                p => $"{p.Name} (${p.Price})"
+            );
+
+            foreach (var item in summary)
+            {
+                Console.WriteLine(item);
+            }
+
+
+
+            Console.WriteLine("\nPrice Label:");
+
+            var priceLabels = TransformProducts(
+                catalog,
+                p => p.Price > 100 ? "Expensive!" : "Affordable"
+            );
+
+            for (int i = 0; i < catalog.Count; i++)
+            {
+                Console.WriteLine($"{catalog[i].Name}: {priceLabels[i]}");
+            }
+
+
+
+            Console.WriteLine("\nLow-Stock Alert:");
+
+            var lowStockProducts = FilterProducts(
+                catalog,
+                p => p.Stock < 20
+            );
+
+            foreach (var product in lowStockProducts)
+            {
+                Console.WriteLine($"[LOW STOCK] {product.Name}: only {product.Stock} left!");
+            }
+
+
+
+
+
+
+
+            #endregion
 
 
 
